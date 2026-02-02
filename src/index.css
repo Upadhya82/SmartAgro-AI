@@ -1,0 +1,6 @@
+body {
+  margin: 0;
+  font-family: 'Abhaya Libre', serif !important; /* නවීන සිංහල පෙනුම */
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  min-height: 100vh;
+}

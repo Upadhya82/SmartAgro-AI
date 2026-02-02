@@ -1,0 +1,59 @@
+import { useState } from 'react'
+
+function App() {
+  const [image, setImage] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [result, setResult] = useState<any>(null);
+
+  const handleUpload = (e: any) => {
+    const file = e.target.files[0];
+    if (file) {
+      setImage(URL.createObjectURL(file));
+      setResult(null);
+    }
+  };
+
+  const analyzeLeaf = () => {
+    setLoading(true);
+    // AI එකෙන් දත්ත එන බව පෙන්වීමට තත්පර 2ක ප්‍රමදයක් ලබා දෙමු
+    setTimeout(() => {
+      setResult({
+        disease: "කොළ පාළුව (Rice Blast)",
+        confidence: "94%",
+        advice: "වැඩිපුර නයිට්‍රජන් පොහොර යෙදීම පාලනය කරන්න. නිර්දේශිත දිලීර නාශකයක් භාවිතා කරන්න."
+      });
+      setLoading(false);
+    }, 2000);
+  };
+
+  return (
+    <div style={{ maxWidth: '500px', margin: '50px auto', textAlign: 'center', padding: '20px', backgroundColor: 'white', borderRadius: '15px', boxShadow: '0 4px 10px rgba(0,0,0,0.1)' }}>
+      <h1 style={{ color: '#166534' }}>ගොයම් රෝග පරීක්ෂක</h1>
+      <p>පත්‍රයේ ඡායාරූපයක් ලබා දී රෝගය හඳුනාගන්න</p>
+      
+      <input type="file" accept="image/*" onChange={handleUpload} style={{ marginBottom: '20px' }} />
+
+      {image && (
+        <div>
+          <img src={image} alt="Selected" style={{ width: '100%', borderRadius: '10px', marginBottom: '15px' }} />
+          {!result && (
+            <button onClick={analyzeLeaf} disabled={loading} style={{ padding: '10px 20px', backgroundColor: '#22c55e', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer' }}>
+              {loading ? "පරීක්ෂා කරමින්..." : "රෝගය පරීක්ෂා කරන්න"}
+            </button>
+          )}
+        </div>
+      )}
+
+      {result && (
+        <div style={{ marginTop: '20px', padding: '15px', backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '10px', textAlign: 'left' }}>
+          <h3 style={{ color: '#16a34a', marginTop: 0 }}>ප්‍රතිඵලය: {result.disease}</h3>
+          <p><strong>නිවැරදිතාවය:</strong> {result.confidence}</p>
+          <p><strong>උපදෙස්:</strong> {result.advice}</p>
+          <button onClick={() => {setImage(null); setResult(null);}} style={{ marginTop: '10px', fontSize: '12px' }}>නැවත පරීක්ෂා කරන්න</button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+export default App
